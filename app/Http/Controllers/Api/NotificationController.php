@@ -16,6 +16,23 @@ class NotificationController extends Controller
     ) {}
 
     /**
+     * Estado de un mensaje de la instancia autenticada (otra instancia: 404).
+     */
+    public function show(\Illuminate\Http\Request $request, int $notification): JsonResponse
+    {
+        /** @var Tenant $tenant */
+        $tenant = $request->user();
+        $n = $tenant->notifications()->findOrFail($notification);
+
+        return response()->json([
+            'id' => $n->id,
+            'status' => $n->status,
+            'error' => $n->error,
+            'referencia' => $n->reference,
+        ]);
+    }
+
+    /**
      * Envía una notificación de WhatsApp para el tenant autenticado.
      */
     public function store(SendNotificationRequest $request): JsonResponse

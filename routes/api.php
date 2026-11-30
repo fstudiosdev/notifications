@@ -21,6 +21,8 @@ Route::post('/auth/token', [AuthController::class, 'token']);
 // Sanctum resuelve el token a su instancia (tenant).
 Route::middleware('auth:sanctum')->group(function () {
     Route::post('/notification/message', [NotificationController::class, 'store']);
+    // Estado de un mensaje enviado (queued/sent/delivered/read/failed + error del proveedor).
+    Route::get('/notification/{notification}', [NotificationController::class, 'show'])->whereNumber('notification');
 
     // Teléfonos de los doctores que hablan con el asistente IA de la instancia
     // (para enrutar sus mensajes cuando el número es compartido).
